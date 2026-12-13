@@ -7,7 +7,7 @@ use serde::Deserialize;
 pub struct ServerConfig {
     pub host: String,
     pub port: u16,
-    pub request_timeout: Duration,
+    pub request_timeout: Option<Duration>
 }
 
 impl ServerConfig {
