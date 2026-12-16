@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/backbone/repos","crates/landlord"]
+members = ["crates/backbone/infra","crates/backbone/repos", "crates/backbone/state","crates/landlord"]
 
 [workspace.package]
 version = "0.0.1"
@@ -9,12 +9,8 @@ rust-version = "1.94"
 publish = false
 
 [workspace.dependencies]
-# Backbone
-# docsy-infra = { path = "crates/backbone/infra" }
-# docsy-user = { path = "crates/backbone/user" }
-
-# Features
-# docsy-feature-sdk = { path = "crates/features/feature-sdk" }
+repos = { path = "crates/backbone/repos"}
+state = { path = "crates/backbone/state"}
 
 # Web
 axum = "0.8.9"
@@ -23,9 +19,9 @@ tower = { version = "0.5", features = ["util"] }
 tower-http = { version = "0.7", features = ["request-id", "timeout", "trace", "util"] }
 
 # Infrastructure
-# mongodb = "3.10"
-# redis = { version = "1.8", features = ["tokio-comp", "connection-manager"] }
-# lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls-tls", "hostname"] }
+mongodb = "3.10"
+redis = { version = "1.8", features = ["tokio-comp", "connection-manager"] }
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls-tls", "hostname"] }
 
 # Auth
 bcrypt = "0.19.3"

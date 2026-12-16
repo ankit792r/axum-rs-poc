@@ -2,7 +2,6 @@ mod config;
 mod logger;
 mod middle;
 mod router;
-mod infra;
 
 use anyhow::Context;
 use tokio::net::TcpListener;

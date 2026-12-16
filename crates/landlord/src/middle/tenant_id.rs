@@ -1,7 +1,7 @@
 use anyhow::{Context, Error, Ok};
 use axum::{extract::Request, http::HeaderMap, middleware::Next, response::Response};
 
-pub const TENANT_HEADER: &str = "x-docsy-workspace";
+pub const TENANT_HEADER: &str = "x-workspace";
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct TenantId(String);
