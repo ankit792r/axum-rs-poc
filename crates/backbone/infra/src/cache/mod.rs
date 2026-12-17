@@ -152,6 +152,8 @@ pub trait Cache: Send + Sync {
 
     /// Returns `true` if `key` holds a value that has not expired.
     async fn exists(&self, key: &str) -> Result<bool, CacheError>;
+
+    fn backend(&self) -> &'static str;
 }
 
 /// Typed helpers that store any `serde` type as JSON.

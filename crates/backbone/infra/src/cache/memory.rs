@@ -210,6 +210,11 @@ impl Cache for MemoryCache {
     async fn exists(&self, key: &str) -> Result<bool, CacheError> {
         Ok(self.get_raw(key).await?.is_some())
     }
+
+    fn backend(&self) -> &'static str {
+        "memory"
+    }
+
 }
 
 // `#[cfg(test)]` means this module is only compiled for `cargo test`.

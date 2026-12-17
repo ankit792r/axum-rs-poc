@@ -1,5 +1,6 @@
 use config::{ConfigError, Environment, File};
 use serde::Deserialize;
+use infra::cache::CacheConfig;
 
 #[derive(Debug, Deserialize)]
 pub struct ServerConfig {
@@ -17,6 +18,7 @@ impl ServerConfig {
 #[derive(Debug, Deserialize)]
 pub struct Config {
     pub server: ServerConfig,
+    pub cache: CacheConfig,
 }
 
 impl Config {

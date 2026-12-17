@@ -116,6 +116,10 @@ impl Cache for RedisCache {
         let mut conn = self.conn.clone();
         Ok(conn.exists(key).await?)
     }
+
+    fn backend(&self) -> &'static str {
+        "redis"
+    }
 }
 
 #[cfg(test)]

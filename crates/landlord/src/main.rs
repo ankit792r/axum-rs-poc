@@ -5,6 +5,8 @@ mod router;
 use anyhow::Context;
 use tokio::net::TcpListener;
 
+use infra::cache;
+
 use crate::config::Config;
 
 #[tokio::main]
@@ -13,6 +15,8 @@ async fn main() -> anyhow::Result<()> {
 
     let configs = Config::new().context("Reading configuration")?;
     let address = configs.server.address();
+
+    let _sc: cache::SharedCache = cache::build(&configs.cache).await?;
 
     let router = router::new(configs.server).await?;
 
