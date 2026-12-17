@@ -4,21 +4,10 @@ use config::{ConfigError, Environment, File};
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
-pub enum DbType {
-    MongoDB,
-    Reference,
-}
-
-#[derive(Debug, Deserialize)]
-pub struct DatabaseConfig {
-    pub db_type: DbType,
-}
-
-#[derive(Debug, Deserialize)]
 pub struct ServerConfig {
     pub host: String,
     pub port: u16,
-    pub request_timeout: Option<Duration>,
+    pub request_timeout: Duration,
 }
 
 impl ServerConfig {
@@ -30,7 +19,6 @@ impl ServerConfig {
 #[derive(Debug, Deserialize)]
 pub struct Config {
     pub server: ServerConfig,
-    pub database: DatabaseConfig,
 }
 
 impl Config {
@@ -38,8 +26,8 @@ impl Config {
         dotenvy::dotenv().ok();
 
         let c = config::Config::builder()
-            .add_source(File::with_name("config.toml"))
-            .add_source(File::with_name("config.override.toml").required(false))
+            .add_source(File::with_name("Docsy.toml"))
+            .add_source(File::with_name("Docsy.override.toml").required(false))
             .add_source(Environment::default())
             .build()?;
 

@@ -47,7 +47,7 @@ impl RedisCache {
         // `Client::open` only parses the URL; it does not connect yet.
         // `?` converts `RedisError` into `CacheError` through the
         // `From` impl in `errors.rs`.
-        let client = Client::open(url)?;
+        let client: Client = Client::open(url)?;
         let conn = client.get_connection_manager().await?;
         Ok(Self { conn })
     }

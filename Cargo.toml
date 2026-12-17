@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/backbone/infra","crates/backbone/repos", "crates/backbone/state","crates/landlord"]
+members = ["crates/backbone/infra", "crates/landlord"]
 
 [workspace.package]
 version = "0.0.1"

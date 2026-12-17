@@ -1,6 +1,5 @@
 mod config;
 mod logger;
-mod middle;
 mod router;
 
 use anyhow::Context;
@@ -15,7 +14,7 @@ async fn main() -> anyhow::Result<()> {
     let configs = Config::new().context("Reading configuration")?;
     let address = configs.server.address();
 
-    let router = router::new().await?;
+    let router = router::new(configs.server).await?;
 
     let listener = TcpListener::bind(&address)
         .await
