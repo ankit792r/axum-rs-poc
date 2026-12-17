@@ -10,7 +10,6 @@ publish = false
 
 [workspace.dependencies]
 repos = { path = "crates/backbone/repos"}
-state = { path = "crates/backbone/state"}
 
 # Web
 axum = "0.8.9"
@@ -19,7 +18,7 @@ tower = { version = "0.5", features = ["util"] }
 tower-http = { version = "0.7", features = ["request-id", "timeout", "trace", "util"] }
 
 # Infrastructure
-mongodb = "3.10"
+mongodb = "3.11"
 redis = { version = "1.8", features = ["tokio-comp", "connection-manager"] }
 lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls-tls", "hostname"] }
 
