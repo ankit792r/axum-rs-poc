@@ -1,5 +1,3 @@
-use std::time::Duration;
-
 use config::{ConfigError, Environment, File};
 use serde::Deserialize;
 
@@ -7,7 +5,7 @@ use serde::Deserialize;
 pub struct ServerConfig {
     pub host: String,
     pub port: u16,
-    pub request_timeout: Duration,
+    pub request_timeout_seconds: u16,
 }
 
 impl ServerConfig {

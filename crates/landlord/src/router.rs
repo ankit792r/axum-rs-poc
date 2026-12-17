@@ -1,3 +1,4 @@
+use std::time::Duration;
 use axum::{
     Json, Router,
     http::{StatusCode, Uri},
@@ -30,7 +31,7 @@ pub async fn new(srv_config: ServerConfig) -> anyhow::Result<Router> {
         .layer(PropagateRequestIdLayer::x_request_id())
         .layer(TimeoutLayer::with_status_code(
             StatusCode::REQUEST_TIMEOUT,
-            srv_config.request_timeout
+            Duration::from_secs(srv_config.request_timeout_seconds.into())
         ));
 
     Ok(root_router
