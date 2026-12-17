@@ -214,7 +214,6 @@ impl Cache for MemoryCache {
     fn backend(&self) -> &'static str {
         "memory"
     }
-
 }
 
 // `#[cfg(test)]` means this module is only compiled for `cargo test`.
@@ -233,7 +232,10 @@ mod tests {
     #[tokio::test]
     async fn set_then_get_returns_the_value() {
         let cache = MemoryCache::new();
-        let user = User { id: 1, name: "Ankit".into() };
+        let user = User {
+            id: 1,
+            name: "Ankit".into(),
+        };
 
         cache.set("user:1", &user, None).await.unwrap();
 
@@ -273,7 +275,10 @@ mod tests {
     #[tokio::test]
     async fn wrong_type_is_a_serialization_error() {
         let cache = MemoryCache::new();
-        cache.set_raw("k", "\"not a user\"".into(), None).await.unwrap();
+        cache
+            .set_raw("k", "\"not a user\"".into(), None)
+            .await
+            .unwrap();
 
         let result = cache.get::<User>("k").await;
         assert!(matches!(result, Err(CacheError::Serialization(_))));

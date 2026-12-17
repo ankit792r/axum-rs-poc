@@ -1,10 +1,10 @@
-use std::time::Duration;
 use axum::{
     Json, Router,
     http::{StatusCode, Uri},
     routing::get,
 };
 use serde_json::{Value, json};
+use std::time::Duration;
 use tower::ServiceBuilder;
 use tower_http::{
     request_id::{MakeRequestUuid, PropagateRequestIdLayer, SetRequestIdLayer},
@@ -12,7 +12,7 @@ use tower_http::{
     trace::TraceLayer,
 };
 
-use crate::{logger, config::ServerConfig};
+use crate::{config::ServerConfig, logger};
 
 pub async fn new(srv_config: ServerConfig) -> anyhow::Result<Router> {
     let root_router = Router::new()
@@ -31,12 +31,10 @@ pub async fn new(srv_config: ServerConfig) -> anyhow::Result<Router> {
         .layer(PropagateRequestIdLayer::x_request_id())
         .layer(TimeoutLayer::with_status_code(
             StatusCode::REQUEST_TIMEOUT,
-            Duration::from_secs(srv_config.request_timeout_seconds.into())
+            Duration::from_secs(srv_config.request_timeout_seconds.into()),
         ));
 
-    Ok(root_router
-        .fallback(fallback)
-        .layer(middle))
+    Ok(root_router.fallback(fallback).layer(middle))
 }
 
 /// Liveness: The process is up
